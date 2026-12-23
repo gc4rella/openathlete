@@ -1041,5 +1041,9 @@
   "create_account_failed": "Non è stato possibile creare l'account. Riprova.",
   "training_plan_delete_confirm_title": "Eliminare questo piano?",
   "training_plan_delete_confirm_message": "Il piano e le sue sessioni pianificate verranno rimossi dal calendario. Le attività registrate restano. L'operazione è irreversibile.",
-  "training_plan_delete_failed": "Non è stato possibile eliminare il piano. Riprova."
+  "training_plan_delete_failed": "Non è stato possibile eliminare il piano. Riprova.",
+  "provider_connect_failed": "Non è stato possibile collegare il tuo account. Riprova.",
+  "error_page_500_title": "Qualcosa è andato storto",
+  "error_page_500_description": "Si è verificato un errore imprevisto. Di solito basta ricaricare la pagina.",
+  "error_page_reload": "Ricarica la pagina"
 }

@@ -5,6 +5,7 @@ import { Label } from '@/components/ui/label';
 import { useAuthContext } from '@/contexts/auth';
 import { m } from '@/paraglide/messages';
 import { getPath } from '@/routes/paths';
+import { RETURN_TO_PARAM, getSafeReturnTo } from '@/utils/return-to';
 import { cn } from '@/utils/shadcn';
 import { OAuthButtons } from '@/views/auth/oauth-buttons';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -25,6 +26,9 @@ export function LoginView({ className }: React.ComponentProps<'form'>) {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const planToken = searchParams.get('planToken');
+  const returnTo =
+    getSafeReturnTo(searchParams.get(RETURN_TO_PARAM)) ??
+    getPath(['dashboard']);
   const posthog = usePostHog();
 
   // Store planToken in sessionStorage if present
@@ -38,7 +42,7 @@ export function LoginView({ className }: React.ComponentProps<'form'>) {
     onSuccess: async () => {
       posthog?.capture('user_logged_in');
       await initialize();
-      navigate(getPath(['dashboard']));
+      navigate(returnTo);
     },
     onError: (error) => {
       toast.error(
@@ -99,7 +103,7 @@ export function LoginView({ className }: React.ComponentProps<'form'>) {
         >
           {m.login()}
         </Button>
-        <OAuthButtons />
+        <OAuthButtons redirectTo={returnTo} />
       </div>
       <div className="text-center text-sm">
         {m.dont_have_account()}{' '}

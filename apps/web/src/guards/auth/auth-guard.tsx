@@ -1,6 +1,7 @@
 import { useGetMeQuery } from '@/api/user';
 import { useAuthContext } from '@/contexts/auth';
 import { getPath } from '@/routes/paths';
+import { RETURN_TO_PARAM } from '@/utils/return-to';
 import { useCallback, useEffect, useState } from 'react';
 import { useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 
@@ -12,7 +13,7 @@ type Props = {
 
 export function AuthGuard({ children }: Props) {
   const navigate = useNavigate();
-  const { pathname } = useLocation();
+  const { pathname, search } = useLocation();
   const [searchParams] = useSearchParams();
 
   const { authenticated } = useAuthContext();
@@ -22,13 +23,18 @@ export function AuthGuard({ children }: Props) {
 
   const check = useCallback(() => {
     if (!authenticated) {
+      const params = new URLSearchParams();
       const planToken = searchParams.get('planToken');
       if (planToken) {
         sessionStorage.setItem(PLAN_TOKEN_STORAGE_KEY, planToken);
-        navigate(`${getPath(['auth', 'login'])}?planToken=${planToken}`);
-      } else {
-        navigate(getPath(['auth', 'login']));
+        params.set('planToken', planToken);
       }
+      // Bring the user back to the page they asked for once they log in.
+      if (pathname !== getPath(['dashboard'])) {
+        params.set(RETURN_TO_PARAM, `${pathname}${search}`);
+      }
+      const query = params.toString();
+      navigate(`${getPath(['auth', 'login'])}${query ? `?${query}` : ''}`);
       return;
     }
 

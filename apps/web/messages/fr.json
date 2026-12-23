@@ -1041,5 +1041,9 @@
   "create_account_failed": "Impossible de créer votre compte. Veuillez réessayer.",
   "training_plan_delete_confirm_title": "Supprimer ce plan ?",
   "training_plan_delete_confirm_message": "Cela supprime le plan et ses séances prévues de votre calendrier. Vos activités enregistrées sont conservées. Cette action est irréversible.",
-  "training_plan_delete_failed": "Impossible de supprimer le plan. Veuillez réessayer."
+  "training_plan_delete_failed": "Impossible de supprimer le plan. Veuillez réessayer.",
+  "provider_connect_failed": "Impossible de connecter votre compte. Veuillez réessayer.",
+  "error_page_500_title": "Une erreur s'est produite",
+  "error_page_500_description": "Une erreur inattendue s'est produite. Recharger la page suffit généralement.",
+  "error_page_reload": "Recharger la page"
 }

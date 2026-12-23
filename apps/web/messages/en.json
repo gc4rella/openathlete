@@ -1041,5 +1041,9 @@
   "create_account_failed": "We couldn't create your account. Please try again.",
   "training_plan_delete_confirm_title": "Delete this plan?",
   "training_plan_delete_confirm_message": "This removes the plan and its planned sessions from your calendar. Your recorded activities are kept. This cannot be undone.",
-  "training_plan_delete_failed": "We couldn't delete the plan. Please try again."
+  "training_plan_delete_failed": "We couldn't delete the plan. Please try again.",
+  "provider_connect_failed": "We couldn't connect your account. Please try again.",
+  "error_page_500_title": "Something went wrong",
+  "error_page_500_description": "An unexpected error occurred. Reloading the page usually fixes it.",
+  "error_page_reload": "Reload page"
 }

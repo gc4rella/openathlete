@@ -7,6 +7,8 @@ import { ConnectorProvider, Event } from '@openathlete/shared';
 
 import { ACCESS_TOKEN, REFRESH_TOKEN, setItem } from './local-storage';
 
+export const SESSION_EXPIRED_EVENT = 'openathlete:session-expired';
+
 export const routes = {
   auth: {
     login: '/auth/login',
@@ -258,6 +260,11 @@ client.interceptors.request.use(async (config) => {
 
 client.interceptors.response.use(undefined, async (error) => {
   if (isAxiosError(error) && error.response?.status === 401) {
+    // Only a request made with a token means the session ended. A 401 on
+    // login or password reset is a normal answer the form handles itself.
+    if (error.config?.headers?.Authorization) {
+      window.dispatchEvent(new Event(SESSION_EXPIRED_EVENT));
+    }
     localStorage.removeItem(ACCESS_TOKEN);
     localStorage.removeItem(REFRESH_TOKEN);
     const queryClient = new QueryClient();

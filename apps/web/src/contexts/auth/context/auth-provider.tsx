@@ -1,9 +1,11 @@
 import { UserAPI } from '@/api/user';
 import { getPath } from '@/routes/paths';
 import { isValidToken } from '@/utils/auth';
+import { SESSION_EXPIRED_EVENT } from '@/utils/axios';
 import { signOutFirebase } from '@/utils/firebase-auth';
 import { ACCESS_TOKEN, clear, getItem, setItem } from '@/utils/local-storage';
 import { initializePushNotifications } from '@/utils/push-notifications';
+import { RETURN_TO_PARAM } from '@/utils/return-to';
 import posthog from 'posthog-js';
 import { useCallback, useEffect, useMemo, useReducer } from 'react';
 
@@ -183,6 +185,26 @@ export function AuthProvider({ children }: Props) {
   useEffect(() => {
     initialize();
   }, [initialize]);
+
+  // When the API rejects our token mid-session, send the user to log in and
+  // back to the same page afterwards, instead of leaving a half-broken screen.
+  useEffect(() => {
+    let handled = false;
+    const onSessionExpired = () => {
+      const { pathname, search } = window.location;
+      // Public pages (landing, login, error pages) can carry on without a session.
+      if (handled || !pathname.startsWith(getPath(['dashboard']))) return;
+      handled = true;
+      clear();
+      const params = new URLSearchParams({
+        [RETURN_TO_PARAM]: `${pathname}${search}`,
+      });
+      window.location.assign(`${getPath(['auth', 'login'])}?${params}`);
+    };
+    window.addEventListener(SESSION_EXPIRED_EVENT, onSessionExpired);
+    return () =>
+      window.removeEventListener(SESSION_EXPIRED_EVENT, onSessionExpired);
+  }, []);
 
   const checkAuthenticated = state.user ? 'authenticated' : 'unauthenticated';
 
