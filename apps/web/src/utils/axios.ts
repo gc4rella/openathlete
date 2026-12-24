@@ -134,6 +134,10 @@ export const routes = {
     rejectInvitation: (invitationId: number) =>
       `/athlete/invitations/${invitationId}/reject`,
   },
+  liveCoach: {
+    status: '/live-coach/status',
+    pairingCode: '/live-coach/pairing-code',
+  },
   statistics: {
     getStatisticsForPeriod: (
       athleteId: number,

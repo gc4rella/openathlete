@@ -22,6 +22,7 @@ import { AuthModule } from './auth';
 import { CalendarModule } from './calendar/calendar.module';
 import { CoachModule } from './coach/coach.module';
 import { CoreModule } from './core';
+import { LiveCoachModule } from './live-coach/live-coach.module';
 import { MessagesModule } from './messages/messages.module';
 import { NotificationModule } from './notification';
 import { PrismaService } from './prisma/services/prisma.service';
@@ -65,6 +66,7 @@ import { SubscriptionModule } from './subscription';
     QueueModule,
     SeoPlanModule,
     SubscriptionModule,
+    LiveCoachModule,
   ],
   controllers: [AppController],
   providers: [

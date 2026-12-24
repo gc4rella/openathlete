@@ -1,0 +1,58 @@
+# XcodeGen spec for the OpenAthlete Apple Watch app.
+# Generate the Xcode project on a Mac with:  brew install xcodegen && xcodegen
+name: OpenAthleteWatch
+options:
+  bundleIdPrefix: org.openathlete
+  deploymentTarget:
+    watchOS: "10.0"
+settings:
+  base:
+    SWIFT_VERSION: "5.9"
+    # Set your own Apple Developer team here (or in Xcode > Signing & Capabilities).
+    DEVELOPMENT_TEAM: ""
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+targets:
+  OpenAthleteWatch:
+    type: application
+    platform: watchOS
+    sources:
+      - OpenAthleteWatch
+    info:
+      path: OpenAthleteWatch/Info.plist
+      properties:
+        CFBundleDisplayName: OpenAthlete
+        WKApplication: true
+        # Independent watch app: it does not need the iPhone app installed.
+        WKRunsIndependentlyOfCompanionApp: true
+        WKBackgroundModes:
+          - workout-processing
+        NSHealthShareUsageDescription: OpenAthlete reads your heart rate, distance, speed and power during workouts to coach you live.
+        NSHealthUpdateUsageDescription: OpenAthlete saves the workouts you record on your watch to Apple Health.
+        # API server. Change for a self-hosted or local OpenAthlete API.
+        OAApiBaseURL: https://api.openathlete.org
+    entitlements:
+      path: OpenAthleteWatch/OpenAthleteWatch.entitlements
+      properties:
+        com.apple.developer.healthkit: true
+        com.apple.developer.healthkit.access: []
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: org.openathlete.watch
+  OpenAthleteWatchTests:
+    type: bundle.unit-test
+    platform: watchOS
+    sources:
+      - OpenAthleteWatchTests
+      # The cue rules are pure Swift, so the tests compile them directly.
+      - OpenAthleteWatch/Coach/CueEngine.swift
+      - OpenAthleteWatch/Coach/Zones.swift
+schemes:
+  OpenAthleteWatch:
+    build:
+      targets:
+        OpenAthleteWatch: all
+        OpenAthleteWatchTests: [test]
+    test:
+      targets:
+        - OpenAthleteWatchTests
