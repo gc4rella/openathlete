@@ -317,6 +317,7 @@ export function TemplateLibrarySidebar() {
           <div className="flex items-center justify-between p-2 border-b border-sidebar-border">
             <h2 className="text-base font-semibold">{m.template_library()}</h2>
             <Button
+              aria-label={m.close()}
               variant="ghost"
               size="icon"
               onClick={close}
@@ -342,6 +343,7 @@ export function TemplateLibrarySidebar() {
                 </div>
                 {!search && (
                   <Button
+                    aria-label={m.create_folder()}
                     variant="outline"
                     size="icon"
                     onClick={() => setCreateFolderDialogOpen(true)}

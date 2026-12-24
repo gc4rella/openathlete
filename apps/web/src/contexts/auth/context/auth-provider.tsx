@@ -69,8 +69,11 @@ export function AuthProvider({ children }: Props) {
 
         const urlParams = new URLSearchParams(window.location.search);
         const urlLang = urlParams.get('lang');
-        if (urlLang && (urlLang === 'fr' || urlLang === 'en')) {
-          const language = urlLang.toUpperCase() as 'FR' | 'EN';
+        if (
+          urlLang &&
+          (urlLang === 'fr' || urlLang === 'en' || urlLang === 'it')
+        ) {
+          const language = urlLang.toUpperCase() as 'FR' | 'EN' | 'IT';
           if (user.language !== language) {
             try {
               await UserAPI.updateLanguage(language);
@@ -110,8 +113,11 @@ export function AuthProvider({ children }: Props) {
 
           const urlParams = new URLSearchParams(window.location.search);
           const urlLang = urlParams.get('lang');
-          if (urlLang && (urlLang === 'fr' || urlLang === 'en')) {
-            const language = urlLang.toUpperCase() as 'FR' | 'EN';
+          if (
+            urlLang &&
+            (urlLang === 'fr' || urlLang === 'en' || urlLang === 'it')
+          ) {
+            const language = urlLang.toUpperCase() as 'FR' | 'EN' | 'IT';
             if (user.language !== language) {
               try {
                 await UserAPI.updateLanguage(language);

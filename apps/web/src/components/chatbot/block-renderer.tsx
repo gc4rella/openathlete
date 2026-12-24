@@ -233,6 +233,50 @@ function ChartBlock({ block }: { block: AgentMessageBlock }) {
 }
 
 // ==================== Table Block ====================
+type TableRow = Record<string, unknown>;
+
+/** Accepts an array of plain objects; anything else shows the text content. */
+function toTableRows(data: unknown): TableRow[] | null {
+  if (!Array.isArray(data) || data.length === 0) return null;
+  const isRow = (row: unknown): row is TableRow =>
+    typeof row === 'object' && row !== null && !Array.isArray(row);
+  return data.every(isRow) ? data : null;
+}
+
+function formatCell(value: unknown): string {
+  if (value === null || value === undefined) return '—';
+  if (typeof value === 'object') return JSON.stringify(value);
+  return String(value);
+}
+
+function DataTable({ rows }: { rows: TableRow[] }) {
+  const columns = Array.from(new Set(rows.flatMap((row) => Object.keys(row))));
+  return (
+    <table className="w-full text-sm">
+      <thead>
+        <tr className="border-b text-left">
+          {columns.map((column) => (
+            <th key={column} scope="col" className="px-2 py-1 font-medium">
+              {column}
+            </th>
+          ))}
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map((row, index) => (
+          <tr key={index} className="border-b last:border-0">
+            {columns.map((column) => (
+              <td key={column} className="px-2 py-1 text-muted-foreground">
+                {formatCell(row[column])}
+              </td>
+            ))}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  );
+}
+
 function TableBlock({ block }: { block: AgentMessageBlock }) {
   return (
     <div className="border rounded-lg overflow-hidden">
@@ -241,10 +285,8 @@ function TableBlock({ block }: { block: AgentMessageBlock }) {
         <span className="text-sm font-medium">Table</span>
       </div>
       <div className="p-4 bg-background overflow-auto">
-        {block.metadata?.data ? (
-          <div className="text-sm text-muted-foreground">
-            <p>Table would render here with data</p>
-          </div>
+        {toTableRows(block.metadata?.data) ? (
+          <DataTable rows={toTableRows(block.metadata?.data)!} />
         ) : (
           <p className="text-sm text-muted-foreground">{block.content}</p>
         )}

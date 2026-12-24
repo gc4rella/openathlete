@@ -142,6 +142,7 @@ export function ProgressionPeriodSelect({
             {type !== 'all' && (
               <div className="flex gap-2">
                 <Button
+                  aria-label={m.previous_period()}
                   variant="outline"
                   size="icon"
                   onClick={() => handleOffset('prev')}
@@ -149,6 +150,7 @@ export function ProgressionPeriodSelect({
                   <ChevronLeft />
                 </Button>
                 <Button
+                  aria-label={m.next_period()}
                   variant="outline"
                   size="icon"
                   onClick={() => handleOffset('next')}

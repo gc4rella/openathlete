@@ -1,3 +1,4 @@
+import { m } from '@/paraglide/messages';
 import { XIcon } from 'lucide-react';
 import { useEffect } from 'react';
 
@@ -32,6 +33,7 @@ export function CustomModal({ open, onClose, title, children }: Props) {
         <div className="flex items-center justify-between p-4 border-b border-border">
           <h2 className="text-lg font-semibold">{title}</h2>
           <Button
+            aria-label={m.close()}
             variant="ghost"
             size="icon"
             onClick={onClose}

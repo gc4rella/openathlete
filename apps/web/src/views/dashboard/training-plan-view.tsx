@@ -53,7 +53,7 @@ export function TrainingPlanView({ athleteId }: { athleteId: number }) {
   const { data: plans } = useTrainingPlansQuery(athleteId);
 
   const updateMutation = useUpdateTrainingPlanMutation({
-    onError: () => toast.error(m.training_plan_create_failed()),
+    onError: () => toast.error(m.training_plan_activate_failed()),
   });
   const deleteMutation = useDeleteTrainingPlanMutation({
     onSuccess: () => {

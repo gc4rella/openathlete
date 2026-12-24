@@ -259,6 +259,7 @@ export function TrainingZoneBulkEditor({
               </div>
               {zones.length > 1 && (
                 <Button
+                  aria-label={m.delete_item()}
                   variant="ghost"
                   size="icon"
                   className="text-destructive opacity-0 group-hover:opacity-100 transition-opacity"

@@ -193,6 +193,7 @@ export function DroppableFolder({
         </button>
 
         <Button
+          aria-label={m.toggle_folder()}
           variant="ghost"
           size="icon"
           className="h-7 w-7 flex-shrink-0"
@@ -222,6 +223,7 @@ export function DroppableFolder({
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <Button
+              aria-label={m.more_actions()}
               variant="ghost"
               size="icon"
               className="h-7 w-7 ml-auto flex-shrink-0"

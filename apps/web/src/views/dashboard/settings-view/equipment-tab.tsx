@@ -127,6 +127,7 @@ export function EquipmentTab() {
                   <CardTitle className="text-lg">{item.name}</CardTitle>
                   <div className="flex items-center space-x-2">
                     <Button
+                      aria-label={m.edit_equipment()}
                       variant="ghost"
                       size="icon"
                       className="h-8 w-8"
@@ -135,6 +136,7 @@ export function EquipmentTab() {
                       <Pencil className="h-4 w-4" />
                     </Button>
                     <Button
+                      aria-label={m.delete_equipment()}
                       variant="ghost"
                       size="icon"
                       className="h-8 w-8"

@@ -142,10 +142,16 @@ export function DraggableTemplate({
 
       {isCompact ? (
         <div className="absolute inset-0 flex items-center justify-end gap-1 ml-10 pr-2 bg-gradient-to-l from-card via-card/95 to-transparent opacity-0 group-hover:opacity-100 transition-opacity">
-          <Button variant="outline" size="icon" onClick={onEdit}>
+          <Button
+            aria-label={m.edit()}
+            variant="outline"
+            size="icon"
+            onClick={onEdit}
+          >
             <Edit className="h-4 w-4" />
           </Button>
           <Button
+            aria-label={m.delete_item()}
             variant="outline"
             size="icon"
             onClick={() => setDeleteDialogOpen(true)}
@@ -158,10 +164,16 @@ export function DraggableTemplate({
           <Button variant="outline" onClick={onCreate}>
             {m.use()}
           </Button>
-          <Button variant="outline" size="icon" onClick={onEdit}>
+          <Button
+            aria-label={m.edit()}
+            variant="outline"
+            size="icon"
+            onClick={onEdit}
+          >
             <Edit className="h-4 w-4" />
           </Button>
           <Button
+            aria-label={m.delete_item()}
             variant="outline"
             size="icon"
             onClick={() => setDeleteDialogOpen(true)}

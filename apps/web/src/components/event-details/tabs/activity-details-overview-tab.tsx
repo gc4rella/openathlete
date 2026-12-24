@@ -155,6 +155,7 @@ export function ActivityDetailsOverviewTab({
                   if (!domain) return null;
                   return (
                     <Button
+                      aria-label={m.reset_zoom()}
                       size="icon"
                       variant="ghost"
                       title={m.reset_zoom()}

@@ -134,6 +134,7 @@ export function SegmentsChart({ segments, sport }: P) {
     <div className="space-y-3">
       <div className="flex justify-end gap-2 -mt-12">
         <Button
+          aria-label={m.chart_view()}
           size="icon"
           variant={view === 'chart' ? 'default' : 'ghost'}
           onClick={() => setView('chart')}
@@ -142,6 +143,7 @@ export function SegmentsChart({ segments, sport }: P) {
           <PanelRight className="size-4" />
         </Button>
         <Button
+          aria-label={m.table()}
           size="icon"
           variant={view === 'table' ? 'default' : 'ghost'}
           onClick={() => setView('table')}
