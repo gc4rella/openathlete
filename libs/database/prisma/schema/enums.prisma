@@ -107,6 +107,7 @@ enum TokenType {
   PASSWORD_RESET
   ATHLETE_INVITATION
   COACH_INVITATION
+  WATCH_PAIRING // short code that pairs an Apple Watch with the account
 
   @@map("token_type")
 }

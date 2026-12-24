@@ -64,6 +64,23 @@ export class AthleteSettingsService {
       throw new ForbiddenException('Not allowed to update this athlete');
     }
 
+    // Live coaching consent sends the athlete's own health data to a language
+    // model, so only the athlete can give or withdraw it, never a coach.
+    if (
+      dto.liveCoachingEnabled !== undefined &&
+      user.athlete?.athleteId !== athleteId
+    ) {
+      throw new ForbiddenException(
+        'Only the athlete can change live coaching consent',
+      );
+    }
+    const liveCoachingConsentAt =
+      dto.liveCoachingEnabled === undefined
+        ? undefined
+        : dto.liveCoachingEnabled
+          ? new Date()
+          : null;
+
     // Upsert settings
     const settings = await this.prisma.athleteSettings.upsert({
       where: { athleteId: athleteId },
@@ -72,8 +89,10 @@ export class AthleteSettingsService {
         requireRpe: dto.requireRpe ?? false,
         requireComment: dto.requireComment ?? false,
         requireFeedbackQuestions: dto.requireFeedbackQuestions ?? true,
+        liveCoachingConsentAt: liveCoachingConsentAt ?? null,
       },
       update: {
+        ...(liveCoachingConsentAt !== undefined && { liveCoachingConsentAt }),
         ...(dto.requireRpe !== undefined && { requireRpe: dto.requireRpe }),
         ...(dto.requireComment !== undefined && {
           requireComment: dto.requireComment,

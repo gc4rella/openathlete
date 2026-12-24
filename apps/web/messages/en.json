@@ -1034,5 +1034,15 @@
   "training_plan_status_completed": "Completed",
   "training_plan_status_archived": "Archived",
   "training_plan_other_plans": "Other plans",
-  "training_plan_coach_notes": "From your coach"
+  "training_plan_coach_notes": "From your coach",
+  "live_coaching_settings": "Live coaching on Apple Watch",
+  "live_coaching_settings_description": "Get short spoken coaching cues during your workouts from the OpenAthlete Apple Watch app",
+  "live_coaching_consent": "Send live workout data to the coaching model",
+  "live_coaching_consent_description": "While a workout runs on your watch, your heart rate, pace, distance and planned session are sent every few minutes to the language model configured on this server. Nothing is stored. You can turn this off at any time.",
+  "live_coaching_unavailable": "Live coaching is not set up on this server yet. The watch will still give cues based on your zones.",
+  "live_coaching_pair_watch": "Pair your Apple Watch",
+  "live_coaching_pair_watch_description": "Open OpenAthlete on your watch and type this code.",
+  "live_coaching_show_code": "Show pairing code",
+  "live_coaching_code_expires": "Valid until {time}, single use",
+  "live_coaching_pairing_error": "Could not create a pairing code"
 }

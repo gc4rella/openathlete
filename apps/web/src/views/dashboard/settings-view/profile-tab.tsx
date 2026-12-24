@@ -3,6 +3,7 @@ import { useDeleteAccountMutation, useUpdateAccountMutation } from '@/api/user';
 import { ConfirmAction } from '@/components/confirm-action';
 import { FormProvider, RHFTextField } from '@/components/hook-form';
 import { RHFSelect } from '@/components/hook-form/rhf-select';
+import { LiveCoachingSettingsCard } from '@/components/live-coaching-settings-card';
 import { SessionValidationSettingsCard } from '@/components/session-validation-settings-card';
 import { Button } from '@/components/ui/button';
 import { SelectItem } from '@/components/ui/select';
@@ -93,6 +94,9 @@ export function ProfileTab() {
       </SettingsSection>
       {athlete?.athleteId && (
         <SessionValidationSettingsCard athleteId={athlete.athleteId} />
+      )}
+      {athlete?.athleteId && (
+        <LiveCoachingSettingsCard athleteId={athlete.athleteId} />
       )}
       <SettingsSection
         title={m.delete_account()}

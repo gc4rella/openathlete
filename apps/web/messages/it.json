@@ -1034,5 +1034,15 @@
   "training_plan_status_completed": "Completato",
   "training_plan_status_archived": "Archiviato",
   "training_plan_other_plans": "Altri piani",
-  "training_plan_coach_notes": "Dal tuo coach"
+  "training_plan_coach_notes": "Dal tuo coach",
+  "live_coaching_settings": "Coaching in tempo reale su Apple Watch",
+  "live_coaching_settings_description": "Ricevi brevi indicazioni vocali durante gli allenamenti dall'app OpenAthlete per Apple Watch",
+  "live_coaching_consent": "Invia i dati dell'allenamento in tempo reale al modello di coaching",
+  "live_coaching_consent_description": "Mentre un allenamento è in corso sull'orologio, frequenza cardiaca, passo, distanza e seduta pianificata vengono inviati ogni pochi minuti al modello linguistico configurato su questo server. Nulla viene salvato. Puoi disattivarlo in qualsiasi momento.",
+  "live_coaching_unavailable": "Il coaching in tempo reale non è ancora configurato su questo server. L'orologio darà comunque indicazioni basate sulle tue zone.",
+  "live_coaching_pair_watch": "Associa il tuo Apple Watch",
+  "live_coaching_pair_watch_description": "Apri OpenAthlete sull'orologio e inserisci questo codice.",
+  "live_coaching_show_code": "Mostra codice di associazione",
+  "live_coaching_code_expires": "Valido fino alle {time}, utilizzabile una sola volta",
+  "live_coaching_pairing_error": "Impossibile creare un codice di associazione"
 }

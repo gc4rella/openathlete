@@ -90,11 +90,29 @@ export class AuthService {
     };
   }
 
+  /**
+   * Issues a fresh access/refresh token pair for a user that was already
+   * verified by another flow (e.g. Apple Watch pairing code).
+   */
+  issueTokensForUser(user: { userId: number; email: string }): AuthResponseDto {
+    return {
+      accessToken: this.createToken(user.userId, user.email, false),
+      refreshToken: this.createToken(user.userId, user.email, true),
+    };
+  }
+
   async refresh(refreshToken: string): Promise<AuthResponseDto> {
-    const payload = verify(
-      refreshToken,
-      this.configService.getOrThrow('JWT_SECRET_KEY'),
-    ) as JwtPayload & Partial<{ userId: number }>;
+    let payload: JwtPayload & Partial<{ userId: number }>;
+    try {
+      payload = verify(
+        refreshToken,
+        this.configService.getOrThrow('JWT_SECRET_KEY'),
+      ) as JwtPayload & Partial<{ userId: number }>;
+    } catch {
+      // Expired or tampered token: answer 401 instead of a server error so
+      // clients (web, watch) know they must sign in again.
+      throw new UnauthorizedException();
+    }
     if (!payload.userId) throw new UnauthorizedException();
     const user = await this.prisma.user.findFirst({
       where: {

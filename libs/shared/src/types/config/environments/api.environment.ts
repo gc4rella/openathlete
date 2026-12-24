@@ -214,6 +214,31 @@ export const ApiEnvSchema = z
       .min(1, 'OPENAI_API_KEY is required for AI features')
       .describe('OpenAI API key for AI-powered features'),
 
+    // Live coaching (Apple Watch). Any OpenAI-compatible chat endpoint works,
+    // so an EU-hosted provider (e.g. Mistral) or a self-hosted model can be used.
+    // Live coaching stays off until LIVE_COACH_MODEL is set.
+    LIVE_COACH_BASE_URL: z
+      .string()
+      .url('LIVE_COACH_BASE_URL must be a valid URL')
+      .optional()
+      .describe(
+        'OpenAI-compatible base URL for live coaching (optional, defaults to OpenAI)',
+      ),
+
+    LIVE_COACH_API_KEY: z
+      .string()
+      .optional()
+      .describe(
+        'API key for the live coaching provider (optional, falls back to OPENAI_API_KEY)',
+      ),
+
+    LIVE_COACH_MODEL: z
+      .string()
+      .optional()
+      .describe(
+        'Chat model used for live coaching; live coaching is disabled when unset',
+      ),
+
     GOOGLE_GENERATIVE_AI_API_KEY: z
       .string()
       .min(1, 'GOOGLE_GENERATIVE_AI_API_KEY is required for Google AI features')
