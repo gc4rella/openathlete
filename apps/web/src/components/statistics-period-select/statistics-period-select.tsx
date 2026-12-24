@@ -89,6 +89,7 @@ export function StatisticsPeriodSelect({ onChange, period, className }: P) {
         <div className="flex gap-2 items-center justify-between md:justify-end">
           <div className="flex gap-2">
             <Button
+              aria-label={m.previous_period()}
               variant="outline"
               size="icon"
               onClick={() => handleOffset('prev')}
@@ -96,6 +97,7 @@ export function StatisticsPeriodSelect({ onChange, period, className }: P) {
               <ChevronLeft />
             </Button>
             <Button
+              aria-label={m.next_period()}
               variant="outline"
               size="icon"
               onClick={() => handleOffset('next')}

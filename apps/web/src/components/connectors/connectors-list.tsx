@@ -20,6 +20,7 @@ import {
   type OauthConnectSource,
   setOauthConnectSourceForRedirect,
 } from '@/utils/analytics-events';
+import { getErrorMessage } from '@/utils/error-message';
 import { connectorProviderLabelMap } from '@/utils/label-map/core/connector-provider.label-map';
 import { openOAuthUrl } from '@/utils/oauth';
 import { CheckCircle2, Link2, Link2Off } from 'lucide-react';
@@ -71,7 +72,7 @@ export function ConnectorsList({
       await openOAuthUrl(response.uri);
     },
     onError: (error) => {
-      toast.error(error.message || m.failed_to_initiate_connection());
+      toast.error(getErrorMessage(error, m.failed_to_initiate_connection()));
     },
   });
 
@@ -88,7 +89,7 @@ export function ConnectorsList({
       );
     },
     onError: (error) => {
-      toast.error(error.message || m.failed_to_disconnect());
+      toast.error(getErrorMessage(error, m.failed_to_disconnect()));
     },
   });
 

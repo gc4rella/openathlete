@@ -282,6 +282,7 @@ export function ChatWindow() {
                 />
                 <div className="flex items-center gap-2">
                   <Button
+                    aria-label={m.new_conversation()}
                     variant="ghost"
                     size="icon"
                     onClick={handleNewThread}
@@ -295,6 +296,7 @@ export function ChatWindow() {
                     )}
                   </Button>
                   <Button
+                    aria-label={m.toggle_fullscreen()}
                     variant="ghost"
                     size="icon"
                     onClick={handleFullscreen}
@@ -303,6 +305,7 @@ export function ChatWindow() {
                     <Maximize2 className="h-4 w-4" />
                   </Button>
                   <Button
+                    aria-label={m.close()}
                     variant="ghost"
                     size="icon"
                     onClick={closeChat}

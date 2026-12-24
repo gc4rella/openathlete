@@ -91,6 +91,19 @@ const handleVitePreloadError: EventListener = (event) => {
   reloadPage();
 };
 
+/**
+ * For errors React caught before the window listeners saw them (for example a
+ * lazy route whose chunk was removed by a deploy). Returns true when a reload
+ * was started.
+ */
+export const tryRecoverFromChunkError = (error: unknown): boolean => {
+  if (!isChunkLoadErrorMessage(extractMessage(error)) || !canReload()) {
+    return false;
+  }
+  reloadPage();
+  return true;
+};
+
 export const initChunkLoadRecovery = () => {
   if (typeof window === 'undefined') {
     return;

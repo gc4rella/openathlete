@@ -10,7 +10,7 @@ import { useNavigate, useSearchParams } from 'react-router-dom';
 import { toast } from 'sonner';
 import z from 'zod';
 
-import { passwordResetSchema } from '@openathlete/shared';
+import { PASSWORD_MIN_LENGTH, passwordResetSchema } from '@openathlete/shared';
 
 export function PasswordResetView({ className }: React.ComponentProps<'form'>) {
   const nav = useNavigate();
@@ -58,6 +58,8 @@ export function PasswordResetView({ className }: React.ComponentProps<'form'>) {
             type="password"
             label={m.new_password()}
             required
+            autoComplete="new-password"
+            helperText={m.password_hint({ min: String(PASSWORD_MIN_LENGTH) })}
           />
         </div>
         <Button

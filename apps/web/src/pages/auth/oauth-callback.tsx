@@ -7,6 +7,7 @@ import {
   analyticsErrorCodeFromUnknown,
   consumeOauthConnectSource,
 } from '@/utils/analytics-events';
+import { getErrorMessage } from '@/utils/error-message';
 import posthog from 'posthog-js';
 import { useEffect, useRef } from 'react';
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
@@ -38,7 +39,7 @@ export function OAuthCallbackPage() {
         source,
         error_code: analyticsErrorCodeFromUnknown(error),
       });
-      toast.error(error.message);
+      toast.error(getErrorMessage(error, m.provider_connect_failed()));
       nav(getPath(['dashboard', 'settings']));
     },
   });

@@ -46,6 +46,7 @@ export function ChatInput({ onSendMessage, isStreaming }: ChatInputProps) {
         disabled={isStreaming}
       />
       <Button
+        aria-label={m.send_message()}
         onClick={handleSubmit}
         disabled={!message.trim() || isStreaming}
         size="icon"

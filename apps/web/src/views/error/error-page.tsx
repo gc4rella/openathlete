@@ -2,7 +2,7 @@ import { Button } from '@/components/ui/button';
 import { useAuthContext } from '@/contexts/auth';
 import { m } from '@/paraglide/messages';
 import { getPath } from '@/routes/paths';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, RotateCw } from 'lucide-react';
 import { useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 
@@ -10,9 +10,16 @@ type ErrorPageProps = {
   code: string;
   title: string;
   description: string;
+  /** Adds a "Reload page" button, for errors a fresh load can fix. */
+  showReload?: boolean;
 };
 
-export function ErrorPage({ code, title, description }: ErrorPageProps) {
+export function ErrorPage({
+  code,
+  title,
+  description,
+  showReload = false,
+}: ErrorPageProps) {
   const { authenticated, loading } = useAuthContext();
   const navigate = useNavigate();
 
@@ -38,16 +45,30 @@ export function ErrorPage({ code, title, description }: ErrorPageProps) {
           </h1>
           <p className="text-base text-muted-foreground">{description}</p>
         </div>
-        <Button
-          type="button"
-          size="lg"
-          className="gap-3"
-          onClick={handleRedirect}
-          isLoading={loading}
-        >
-          {ctaLabel}
-          <ArrowRight className="size-4" aria-hidden="true" />
-        </Button>
+        <div className="flex flex-col gap-3 sm:flex-row">
+          {showReload && (
+            <Button
+              type="button"
+              size="lg"
+              variant="outline"
+              className="gap-3"
+              onClick={() => window.location.reload()}
+            >
+              <RotateCw className="size-4" aria-hidden="true" />
+              {m.error_page_reload()}
+            </Button>
+          )}
+          <Button
+            type="button"
+            size="lg"
+            className="gap-3"
+            onClick={handleRedirect}
+            isLoading={loading}
+          >
+            {ctaLabel}
+            <ArrowRight className="size-4" aria-hidden="true" />
+          </Button>
+        </div>
       </div>
     </section>
   );

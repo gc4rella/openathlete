@@ -9,13 +9,18 @@ import { getPath } from '@/routes/paths';
 import { cn } from '@/utils/shadcn';
 import { OAuthButtons } from '@/views/auth/oauth-buttons';
 import { zodResolver } from '@hookform/resolvers/zod';
+import { isAxiosError } from 'axios';
 import { usePostHog } from 'posthog-js/react';
 import { useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
+import { toast } from 'sonner';
 import z from 'zod';
 
-import { createAccountDtoSchema } from '@openathlete/shared';
+import {
+  PASSWORD_MIN_LENGTH,
+  createAccountDtoSchema,
+} from '@openathlete/shared';
 
 const PLAN_TOKEN_STORAGE_KEY = 'pendingPlanToken';
 
@@ -28,6 +33,7 @@ export function CreateAccountView({ className }: React.ComponentProps<'form'>) {
   const coachInvitationToken = searchParams.get('coach-invitation');
   const planToken = searchParams.get('planToken');
   const [invitationEmail, setInvitationEmail] = useState<string | null>(null);
+  const [invitationInvalid, setInvitationInvalid] = useState(false);
   const [isVerifyingInvitation, setIsVerifyingInvitation] = useState(false);
   const methods = useForm<z.infer<typeof createAccountDtoSchema>>({
     resolver: zodResolver(createAccountDtoSchema),
@@ -57,8 +63,11 @@ export function CreateAccountView({ className }: React.ComponentProps<'form'>) {
           if (result.valid && result.email) {
             setInvitationEmail(result.email);
             methods.setValue('email', result.email);
+          } else {
+            setInvitationInvalid(true);
           }
         })
+        .catch(() => setInvitationInvalid(true))
         .finally(() => {
           setIsVerifyingInvitation(false);
         });
@@ -70,21 +79,35 @@ export function CreateAccountView({ className }: React.ComponentProps<'form'>) {
       await initialize();
       navigate(getPath(['dashboard', 'onboarding']));
     },
+    onError: () => {
+      // The account exists at this point, so send the user to log in.
+      toast.error(m.login_failed());
+      navigate(getPath(['auth', 'login']));
+    },
   });
   const createAccountMutation = useCreateAccountMutation({
     onSuccess: async (_, variables) => {
       posthog?.capture('user_signed_up');
       loginMutation.mutate(variables);
     },
+    onError: (error) => {
+      toast.error(
+        isAxiosError(error) && error.response?.status === 409
+          ? m.create_account_email_taken()
+          : m.create_account_failed(),
+      );
+    },
   });
 
   const { handleSubmit } = methods;
 
   const onSubmit = handleSubmit(async (data) => {
+    // A token the server already rejected would only make sign-up fail.
+    const sendTokens = !invitationInvalid;
     const submitData = {
       ...data,
-      invitationToken: invitationToken || undefined,
-      coachInvitationToken: coachInvitationToken || undefined,
+      invitationToken: (sendTokens && invitationToken) || undefined,
+      coachInvitationToken: (sendTokens && coachInvitationToken) || undefined,
     };
     createAccountMutation.mutate(submitData);
   });
@@ -103,6 +126,14 @@ export function CreateAccountView({ className }: React.ComponentProps<'form'>) {
             : m.enter_details_to_create_account()}
         </p>
       </div>
+      {invitationInvalid && (
+        <p
+          role="alert"
+          className="rounded-md border border-destructive/40 bg-destructive/5 p-3 text-sm text-destructive"
+        >
+          {m.invitation_invalid()}
+        </p>
+      )}
       {isVerifyingInvitation && (
         <p className="text-sm text-muted-foreground text-center">
           {m.verifying_invitation()}
@@ -136,12 +167,18 @@ export function CreateAccountView({ className }: React.ComponentProps<'form'>) {
           type="password"
           required
           label={m.password()}
+          autoComplete="new-password"
+          helperText={m.password_hint({ min: String(PASSWORD_MIN_LENGTH) })}
         />
         <Button
           type="submit"
           className="w-full"
           onClick={onSubmit}
-          isLoading={createAccountMutation.isPending || isVerifyingInvitation}
+          isLoading={
+            createAccountMutation.isPending ||
+            loginMutation.isPending ||
+            isVerifyingInvitation
+          }
         >
           {m.create_account()}
         </Button>

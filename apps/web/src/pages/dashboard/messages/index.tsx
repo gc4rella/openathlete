@@ -333,6 +333,7 @@ export function MessagesPage() {
                     </div>
                     {(threads?.length || 0) > 1 && (
                       <Button
+                        aria-label={m.delete_conversation()}
                         variant="ghost"
                         size="icon"
                         className="h-8 w-8 opacity-0 group-hover:opacity-100 hover:bg-destructive/10 hover:text-destructive"
@@ -425,6 +426,7 @@ export function MessagesPage() {
         <div className="flex-shrink-0 p-4 border-b border-border">
           <div className="flex items-center justify-between mb-4">
             <Button
+              aria-label={m.new_conversation()}
               onClick={handleNewConversation}
               size="icon"
               variant="default"
@@ -500,6 +502,7 @@ export function MessagesPage() {
                   </div>
                   {(threads?.length || 0) > 1 && (
                     <Button
+                      aria-label={m.delete_conversation()}
                       variant="ghost"
                       size="icon"
                       className="h-8 w-8 opacity-0 group-hover:opacity-100 hover:bg-destructive/10 hover:text-destructive"

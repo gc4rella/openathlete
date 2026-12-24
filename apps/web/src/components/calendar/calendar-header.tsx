@@ -136,7 +136,11 @@ export function CalendarHeader() {
         </div>
         {/* Navigation buttons */}
         <div className="flex gap-2">
-          <Button size="icon" onClick={() => prevMonth()}>
+          <Button
+            aria-label={m.previous_period()}
+            size="icon"
+            onClick={() => prevMonth()}
+          >
             <ChevronLeft />
           </Button>
           <Button
@@ -151,7 +155,11 @@ export function CalendarHeader() {
           >
             {m.calendar_current_month()}
           </Button>
-          <Button onClick={() => nextMonth()} size="icon">
+          <Button
+            aria-label={m.next_period()}
+            onClick={() => nextMonth()}
+            size="icon"
+          >
             <ChevronRight />
           </Button>
         </div>

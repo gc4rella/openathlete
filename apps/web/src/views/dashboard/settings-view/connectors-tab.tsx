@@ -31,6 +31,7 @@ import {
   AnalyticsEvent,
   setOauthConnectSourceForRedirect,
 } from '@/utils/analytics-events';
+import { getErrorMessage } from '@/utils/error-message';
 import { connectorProviderLabelMap } from '@/utils/label-map/core/connector-provider.label-map';
 import { openOAuthUrl } from '@/utils/oauth';
 import { cn } from '@/utils/shadcn';
@@ -89,7 +90,7 @@ export function ConnectorsTab() {
       await openOAuthUrl(response.uri);
     },
     onError: (error) => {
-      toast.error(error.message || m.failed_to_initiate_connection());
+      toast.error(getErrorMessage(error, m.failed_to_initiate_connection()));
     },
   });
 
@@ -105,7 +106,7 @@ export function ConnectorsTab() {
       setProviderToDisconnect(null);
     },
     onError: (error) => {
-      toast.error(error.message || m.failed_to_disconnect());
+      toast.error(getErrorMessage(error, m.failed_to_disconnect()));
     },
   });
 
@@ -124,12 +125,14 @@ export function ConnectorsTab() {
     },
     onError: (error, variables) => {
       toast.error(
-        error.message ||
+        getErrorMessage(
+          error,
           m.provider_preferences_failed({
             provider: variables.provider
               ? connectorProviderLabelMap[variables.provider]
               : '',
           }),
+        ),
       );
     },
     onSettled: () => {
@@ -151,10 +154,12 @@ export function ConnectorsTab() {
     },
     onError: (error, provider) => {
       toast.error(
-        error.message ||
+        getErrorMessage(
+          error,
           m.full_import_failed({
             provider: connectorProviderLabelMap[provider],
           }),
+        ),
       );
     },
     onSettled: () => {
